@@ -1,41 +1,29 @@
-// Props nhận từ App: tên shop, tổng số món trong giỏ và hàm mở/đóng bảng giỏ hàng
-type Props = {
-  shopName?: string;
-  cartCount: number;
-  onCartClick: () => void;
-};
+import { Link, NavLink } from "react-router";
+import { useCart } from "../hooks/useCart";
 
-export default function Header({
-  shopName = "Shopmini_QuocKhanh",
-  cartCount,
-  onCartClick,
-}: Props) {
+// Header dùng Link/NavLink (chuyển trang không tải lại toàn trang)
+// và lấy trực tiếp số lượng giỏ hàng từ CartContext qua hook useCart()
+export default function Header() {
+  const { count } = useCart();
+
   return (
     <header className="header">
       <div className="container header-inner">
-        <a href="/" className="logo">
-          {shopName.includes("_") ? (
-            <>
-              {shopName.split("_")[0]}
-              <span>_{shopName.split("_")[1]}</span>
-            </>
-          ) : (
-            <>
-              Shop<span>Mini</span>
-            </>
-          )}
-        </a>
+        <Link to="/" className="logo">
+          Shopmini<span>_QuocKhanh</span>
+        </Link>
 
+        {/* NavLink tự thêm class "active" cho trang đang mở; prop end giúp "/" chỉ active đúng ở trang chủ */}
         <nav className="nav">
-          <a href="/">Trang chủ</a>
-          <a href="/products">Sản phẩm</a>
-          <a href="/about">Giới thiệu</a>
+          <NavLink to="/" end>
+            Trang chủ
+          </NavLink>
+          <NavLink to="/about">Giới thiệu</NavLink>
         </nav>
 
-        {/* Đổi sang thẻ <button> để bấm mở/đóng CartPanel thay vì tải lại trang; hiển thị cartCount động */}
-        <button className="cart-link" onClick={onCartClick}>
-          🛒 Giỏ hàng ({cartCount})
-        </button>
+        <Link to="/cart" className="cart-link">
+          🛒 Giỏ hàng ({count})
+        </Link>
       </div>
     </header>
   );
