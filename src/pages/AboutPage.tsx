@@ -1,3 +1,8 @@
+// =========================================================
+// [LAB 4] TRANG GIỚI THIỆU - URL: "/about" (src/pages/AboutPage.tsx)
+// =========================================================
+
+// Trang tĩnh giới thiệu về ứng dụng Shopmini_QuocKhanh
 export default function AboutPage() {
   return (
     <div className="container status about-box">

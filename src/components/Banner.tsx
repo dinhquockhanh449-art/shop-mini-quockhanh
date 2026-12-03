@@ -1,7 +1,13 @@
+// =========================================================
+// [BTVN LAB 1 - BÀI 1] KHỐI BANNER KHUYẾN MÃI (src/components/Banner.tsx)
+// =========================================================
+
+// Kiểu Props nhận tên cửa hàng (mặc định là "Shopmini_QuocKhanh")
 type Props = {
   shopName?: string;
 };
 
+// Component hiển thị khối tiêu đề khuyến mãi, mô tả ngắn và nút kêu gọi hành động "Mua ngay"
 export default function Banner({ shopName = "Shopmini_QuocKhanh" }: Props) {
   return (
     <section className="banner container">

@@ -1,14 +1,19 @@
+// =========================================================
+// [LAB 1 -> LAB 4] DỮ LIỆU MẪU & KIỂU SẢN PHẨM (src/data/products.ts)
+// =========================================================
+
+// Định nghĩa cấu trúc (kiểu dữ liệu TypeScript) của 1 sản phẩm
 export type Product = {
-  id: number;
-  name: string;
-  price: number;
-  image: string;
-  category: string;
-  stock: number;
-  // Lab 4: bổ sung trường mô tả sản phẩm cho trang chi tiết
-  description?: string;
+  id: number;           // Mã định danh duy nhất (dùng làm key trong .map và tìm theo :id)
+  name: string;         // Tên sản phẩm
+  price: number;        // Giá bán (đơn vị VNĐ)
+  image: string;        // Đường dẫn ảnh sản phẩm
+  category: string;     // Danh mục (Thời trang, Điện tử, Gia dụng, Phụ kiện)
+  stock: number;        // Số lượng tồn kho (0 nghĩa là hết hàng)
+  description?: string; // [Lab 4] Mô tả chi tiết (dấu ? nghĩa là không bắt buộc)
 };
 
+// Mảng 6 sản phẩm mẫu ban đầu (dùng ở Lab 1–3 và chạy test Node.js ở playground/test-cart.ts)
 export const products: Product[] = [
   {
     id: 1,
